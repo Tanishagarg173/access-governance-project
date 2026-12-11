@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Users - Access Governance Portal{% endblock %}
+{% block content %}
+<div class="toolbar">
+    <h2>Users</h2>
+    <a href="{{ url_for('users.new_user') }}" class="pill">+ Register User</a>
+</div>
+
+<div class="panel">
+<table>
+    <thead>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Added On</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.user_id }}</td>
+            <td>{{ u.full_name }}</td>
+            <td>{{ u.email_address }}</td>
+            <td>{{ u.dept_title or '-' }}</td>
+            <td>{{ u.added_on }}</td>
+            <td>
+                <a href="{{ url_for('users.remove_user', user_id=u.user_id) }}" class="pill pill-danger pill-sm"
+                   onclick="return confirm('Remove this user?');">Remove</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="muted">No users registered.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

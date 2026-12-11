@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Access Requests - Access Governance Portal{% endblock %}
+{% block content %}
+<div class="toolbar">
+    <h2>Access Requests</h2>
+    <a href="{{ url_for('access.new_request') }}" class="pill">+ New Request</a>
+</div>
+
+<div class="panel">
+<table>
+    <thead>
+        <tr>
+            <th>ID</th><th>User</th><th>Database</th><th>Access Level</th>
+            <th>Purpose</th><th>Status</th><th>Requested On</th><th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in requests %}
+        <tr>
+            <td>{{ r.req_id }}</td>
+            <td>{{ r.full_name }}</td>
+            <td>{{ r.database_name }}</td>
+            <td>{{ r.access_level }}</td>
+            <td>{{ r.purpose or '-' }}</td>
+            <td><span class="tag tag-{{ r.request_status|lower }}">{{ r.request_status }}</span></td>
+            <td>{{ r.requested_on }}</td>
+            <td>
+                {% if r.request_status == 'Pending' %}
+                <form class="inline" method="POST" action="{{ url_for('access.approve', req_id=r.req_id) }}">
+                    <select name="duration_type" style="display:inline;width:auto;">
+                        <option value="Permanent">Permanent</option>
+                        <option value="Temporary">Temporary</option>
+                    </select>
+                    <input type="date" name="expires_on" style="display:inline;width:auto;">
+                    <button type="submit" class="pill pill-sm">Approve</button>
+                </form>
+                <form class="inline" method="POST" action="{{ url_for('access.reject', req_id=r.req_id) }}">
+                    <button type="submit" class="pill pill-danger pill-sm">Reject</button>
+                </form>
+                {% else %}
+                <span class="muted">-</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="muted">No access requests yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

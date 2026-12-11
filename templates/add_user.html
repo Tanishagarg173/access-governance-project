@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Register User - Access Governance Portal{% endblock %}
+{% block content %}
+<div class="toolbar"><h2>Register User</h2></div>
+
+<div class="panel panel-narrow">
+    <form method="POST">
+        <div class="field">
+            <label>Full Name</label>
+            <input type="text" name="full_name" required>
+        </div>
+        <div class="field">
+            <label>Email Address</label>
+            <input type="email" name="email_address" required>
+        </div>
+        <div class="field">
+            <label>Department</label>
+            <select name="dept_id">
+                <option value="">-- None --</option>
+                {% for d in departments %}
+                <option value="{{ d.dept_id }}">{{ d.dept_title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="pill">Save</button>
+        <a href="{{ url_for('users.list_users') }}" class="pill pill-muted">Cancel</a>
+    </form>
+</div>
+{% endblock %}

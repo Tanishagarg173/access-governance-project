@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Access Grants - Access Governance Portal{% endblock %}
+{% block content %}
+<div class="toolbar">
+    <h2>Access Grants</h2>
+    <a href="{{ url_for('access.check_expiry') }}" class="pill">Check Temporary Access Expiry</a>
+</div>
+
+<div class="panel">
+<table>
+    <thead>
+        <tr>
+            <th>ID</th><th>User</th><th>Database</th><th>Access Level</th>
+            <th>Duration Type</th><th>Granted On</th><th>Expires On</th><th>Status</th><th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for g in grants %}
+        <tr>
+            <td>{{ g.grant_id }}</td>
+            <td>{{ g.full_name }}</td>
+            <td>{{ g.database_name }}</td>
+            <td>{{ g.access_level }}</td>
+            <td>{{ g.duration_type }}</td>
+            <td>{{ g.granted_on }}</td>
+            <td>{{ g.expires_on or '-' }}</td>
+            <td><span class="tag tag-{{ g.grant_status|lower }}">{{ g.grant_status }}</span></td>
+            <td>
+                {% if g.grant_status == 'Active' %}
+                <a href="{{ url_for('access.revoke', grant_id=g.grant_id) }}" class="pill pill-danger pill-sm"
+                   onclick="return confirm('Revoke this access grant?');">Revoke</a>
+                {% else %}
+                <span class="muted">-</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="muted">No access grants yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

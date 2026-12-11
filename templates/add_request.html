@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}New Access Request - Access Governance Portal{% endblock %}
+{% block content %}
+<div class="toolbar"><h2>New Access Request</h2></div>
+
+<div class="panel panel-narrow">
+    <form method="POST">
+        <div class="field">
+            <label>User</label>
+            <select name="user_id" required>
+                <option value="">-- Select User --</option>
+                {% for u in users %}
+                <option value="{{ u.user_id }}">{{ u.full_name }} ({{ u.email_address }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label>Database</label>
+            <select name="db_id" required>
+                <option value="">-- Select Database --</option>
+                {% for d in databases %}
+                <option value="{{ d.db_id }}">{{ d.database_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label>Access Level</label>
+            <select name="access_level" required>
+                <option value="Read">Read</option>
+                <option value="Write">Write</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Purpose</label>
+            <textarea name="purpose" rows="3" placeholder="Why is this access needed?"></textarea>
+        </div>
+        <button type="submit" class="pill">Submit</button>
+        <a href="{{ url_for('access.list_requests') }}" class="pill pill-muted">Cancel</a>
+    </form>
+</div>
+{% endblock %}

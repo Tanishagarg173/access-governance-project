@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{% block title %}Access Governance Portal{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="brand">Access Governance Portal</div>
+    <div>
+        {% if session.get('admin_user') %}
+            <span class="muted" style="margin-right:16px;">{{ session['admin_user'] }}</span>
+            <a href="{{ url_for('auth.logout') }}">Sign out</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="shell">
+    <div class="side-nav">
+        <a href="{{ url_for('dashboard.home') }}" class="{{ 'active' if request.endpoint=='dashboard.home' }}">Overview</a>
+        <a href="{{ url_for('users.list_users') }}" class="{{ 'active' if request.endpoint in ['users.list_users','users.new_user'] }}">Users</a>
+        <a href="{{ url_for('databases.list_databases') }}" class="{{ 'active' if request.endpoint in ['databases.list_databases','databases.new_database'] }}">Database Catalog</a>
+        <a href="{{ url_for('access.list_requests') }}" class="{{ 'active' if request.endpoint in ['access.list_requests','access.new_request'] }}">Access Requests</a>
+        <a href="{{ url_for('access.list_grants') }}" class="{{ 'active' if request.endpoint=='access.list_grants' }}">Access Grants</a>
+        <a href="{{ url_for('risks.list_risks') }}" class="{{ 'active' if request.endpoint in ['risks.list_risks','risks.new_risk'] }}">Risk Register</a>
+        <a href="{{ url_for('logs.view_log') }}" class="{{ 'active' if request.endpoint=='logs.view_log' }}">Activity Log</a>
+    </div>
+
+    <div class="main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+</body>
+</html>

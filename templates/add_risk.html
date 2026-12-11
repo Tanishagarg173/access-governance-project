@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Log Risk - Access Governance Portal{% endblock %}
+{% block content %}
+<div class="toolbar"><h2>Log Security Risk</h2></div>
+
+<div class="panel panel-narrow">
+    <form method="POST">
+        <div class="field">
+            <label>Risk Title</label>
+            <input type="text" name="risk_title" required>
+        </div>
+        <div class="field">
+            <label>Description</label>
+            <textarea name="risk_desc" rows="3"></textarea>
+        </div>
+        <div class="field">
+            <label>Severity</label>
+            <select name="severity_level">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Related User (optional)</label>
+            <select name="user_id">
+                <option value="">-- None --</option>
+                {% for u in users %}
+                <option value="{{ u.user_id }}">{{ u.full_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label>Related Database (optional)</label>
+            <select name="db_id">
+                <option value="">-- None --</option>
+                {% for d in databases %}
+                <option value="{{ d.db_id }}">{{ d.database_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="pill">Save</button>
+        <a href="{{ url_for('risks.list_risks') }}" class="pill pill-muted">Cancel</a>
+    </form>
+</div>
+{% endblock %}

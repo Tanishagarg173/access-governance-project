@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Database Catalog - Access Governance Portal{% endblock %}
+{% block content %}
+<div class="toolbar">
+    <h2>Database Catalog</h2>
+    <a href="{{ url_for('databases.new_database') }}" class="pill">+ Add Database</a>
+</div>
+
+<div class="panel">
+<table>
+    <thead>
+        <tr><th>ID</th><th>Name</th><th>Type</th><th>Host</th><th>Notes</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for d in databases %}
+        <tr>
+            <td>{{ d.db_id }}</td>
+            <td>{{ d.database_name }}</td>
+            <td>{{ d.database_type }}</td>
+            <td>{{ d.host_address or '-' }}</td>
+            <td>{{ d.notes or '-' }}</td>
+            <td>
+                <a href="{{ url_for('databases.remove_database', db_id=d.db_id) }}" class="pill pill-danger pill-sm"
+                   onclick="return confirm('Remove this database?');">Remove</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="muted">No databases catalogued.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Risk Register - Access Governance Portal{% endblock %}
+{% block content %}
+<div class="toolbar">
+    <h2>Risk Register</h2>
+    <a href="{{ url_for('risks.new_risk') }}" class="pill">+ Log Risk</a>
+</div>
+
+<div class="panel">
+<table>
+    <thead>
+        <tr>
+            <th>ID</th><th>Title</th><th>Related User</th><th>Related DB</th>
+            <th>Severity</th><th>Status</th><th>Logged On</th><th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in risks %}
+        <tr>
+            <td>{{ r.risk_id }}</td>
+            <td>{{ r.risk_title }}</td>
+            <td>{{ r.full_name or '-' }}</td>
+            <td>{{ r.database_name or '-' }}</td>
+            <td><span class="tag tag-{{ r.severity_level|lower }}">{{ r.severity_level }}</span></td>
+            <td><span class="tag tag-{{ r.risk_status|lower }}">{{ r.risk_status }}</span></td>
+            <td>{{ r.logged_on }}</td>
+            <td>
+                {% if r.risk_status == 'Open' %}
+                <a href="{{ url_for('risks.resolve_risk', risk_id=r.risk_id) }}" class="pill pill-sm">Resolve</a>
+                {% else %}
+                <span class="muted">-</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="muted">No risks logged.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

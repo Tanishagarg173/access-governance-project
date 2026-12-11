@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Overview - Access Governance Portal{% endblock %}
+{% block content %}
+<div class="toolbar"><h2>Overview</h2></div>
+
+<div class="metric-row">
+    <div class="panel metric">
+        <div class="metric-value">{{ summary.total_users }}</div>
+        <div class="metric-label">Registered Users</div>
+    </div>
+    <div class="panel metric">
+        <div class="metric-value">{{ summary.total_databases }}</div>
+        <div class="metric-label">Catalogued Databases</div>
+    </div>
+    <div class="panel metric">
+        <div class="metric-value">{{ summary.pending }}</div>
+        <div class="metric-label">Pending Requests</div>
+    </div>
+    <div class="panel metric">
+        <div class="metric-value">{{ summary.active_grants }}</div>
+        <div class="metric-label">Active Grants</div>
+    </div>
+    <div class="panel metric">
+        <div class="metric-value">{{ summary.open_risks }}</div>
+        <div class="metric-label">Open Risks</div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3 style="margin-top:0;">Latest Activity</h3>
+    <table>
+        <thead>
+            <tr><th>Activity</th><th>Performed By</th><th>Details</th><th>Time</th></tr>
+        </thead>
+        <tbody>
+            {% for item in latest_activity %}
+            <tr>
+                <td>{{ item.activity }}</td>
+                <td>{{ item.performed_by }}</td>
+                <td>{{ item.activity_details }}</td>
+                <td>{{ item.activity_time }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="muted">Nothing logged yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

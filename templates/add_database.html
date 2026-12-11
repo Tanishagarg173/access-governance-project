@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Add Database - Access Governance Portal{% endblock %}
+{% block content %}
+<div class="toolbar"><h2>Add Database</h2></div>
+
+<div class="panel panel-narrow">
+    <form method="POST">
+        <div class="field">
+            <label>Database Name</label>
+            <input type="text" name="database_name" required>
+        </div>
+        <div class="field">
+            <label>Database Type</label>
+            <input type="text" name="database_type" placeholder="MySQL, PostgreSQL, ..." required>
+        </div>
+        <div class="field">
+            <label>Host Address</label>
+            <input type="text" name="host_address" placeholder="localhost:3306">
+        </div>
+        <div class="field">
+            <label>Notes</label>
+            <textarea name="notes" rows="3"></textarea>
+        </div>
+        <button type="submit" class="pill">Save</button>
+        <a href="{{ url_for('databases.list_databases') }}" class="pill pill-muted">Cancel</a>
+    </form>
+</div>
+{% endblock %}
